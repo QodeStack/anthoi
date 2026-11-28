@@ -32,6 +32,13 @@
     const modalTitle = document.getElementById("bestsellerModalTitle");
     const modalDesc = document.getElementById("bestsellerModalDesc");
 
+    // Thẻ nội dung món ăn hiển thị trực tiếp dưới băng chuyền
+    const infoCard = document.getElementById("bestsellerInfoCard");
+    const infoTag = document.getElementById("bestsellerInfoTag");
+    const infoTitle = document.getElementById("bestsellerInfoTitle");
+    const infoDesc = document.getElementById("bestsellerInfoDesc");
+    const infoBtn = document.getElementById("bestsellerInfoBtn");
+
     const total = cards.length;
     if (total === 0) return;
 
@@ -213,6 +220,13 @@
       if (name.includes("hàu") || name.includes("bánh xèo") || name.includes("nem lụi")) {
         card.querySelectorAll(".bs-prop-slot--muong, .bs-prop-slot--dua").forEach(el => el.remove());
       }
+      // Thêm nhãn tên món nhỏ dưới đĩa tròn hai bên (như mẫu: THỊT HEO XIÊN MOOPING, CHẢ LỤA PECO FOOD)
+      if (!card.querySelector(".bestseller-card__mini-label")) {
+        const miniLabel = document.createElement("span");
+        miniLabel.className = "bestseller-card__mini-label";
+        miniLabel.textContent = card.getAttribute("data-name") || "";
+        card.appendChild(miniLabel);
+      }
     });
 
     // 1. Tạo vạch thước đo (Ruler Ticks)
@@ -261,23 +275,37 @@
       return diff;
     };
 
-    // 3. Cập nhật vị trí thẻ với kích thước nhỏ gọn (Compact size)
+    // 3. Cập nhật vị trí thẻ với kích thước nhỏ gọn (Compact size vừa vặn 1 màn hình)
     const updateShowcase = () => {
       const isMobile = window.innerWidth <= 640;
       const isTablet = window.innerWidth <= 1024 && !isMobile;
 
-      // Chiều rộng thẻ trung tâm nhỏ gọn
+      // Chiều rộng đĩa tròn trung tâm vừa vặn 1 màn hình
       const centerWidth = isMobile
-        ? Math.min(window.innerWidth * 0.78, 290)
+        ? Math.min(window.innerWidth * 0.52, 215)
         : isTablet
-        ? Math.min(window.innerWidth * 0.42, 320)
-        : Math.min(window.innerWidth * 0.28, 340);
+        ? Math.min(window.innerWidth * 0.28, 255)
+        : Math.min(window.innerWidth * 0.22, 290);
 
-      const sideScale = 0.82; // Thẻ hai bên thu nhỏ 82%, thẻ giữa bự hơn 1 tí (scale 1.0)
-      const gap = isMobile ? 32 : isTablet ? 68 : 105; // Khoảng cách giữa các ảnh (tăng khoảng cách để thoáng hơn)
+      const sideScale = 0.75; // Đĩa hai bên thu nhỏ 75%
+      const gap = isMobile ? 24 : isTablet ? 55 : 100; // Khoảng cách giữa các đĩa xa hơn theo yêu cầu
 
-      // Khoảng dịch chuyển tâm giữa thẻ giữa và thẻ bên
+      // Khoảng dịch chuyển tâm giữa đĩa giữa và đĩa bên
       const cardShift = (centerWidth / 2) + gap + (centerWidth * sideScale / 2);
+
+      // Cập nhật nhãn tên món của đĩa hai bên theo ngôn ngữ
+      const currentLang = window.AN_THOI_LANG || (typeof localStorage !== "undefined" && localStorage.getItem("anthoi-lang")) || "VI";
+      const T = (window.AN_THOI_I18N && window.AN_THOI_I18N[currentLang]) ? window.AN_THOI_I18N[currentLang] : null;
+
+      cards.forEach((card) => {
+        const miniLabel = card.querySelector(".bestseller-card__mini-label");
+        if (miniLabel) {
+          const name = card.getAttribute("data-name") || "";
+          const i18nName = card.getAttribute("data-i18n-name") || "";
+          const translated = (currentLang !== "VI" && T && i18nName && T[i18nName]) ? T[i18nName] : name;
+          miniLabel.textContent = translated;
+        }
+      });
 
       // Khoảng dịch chuyển của Dial Title phía trên
       const dialShift = isMobile ? 190 : isTablet ? 260 : 330;
@@ -381,6 +409,32 @@
       if (typeof updateBackground === "function") {
         updateBackground(currentIndex);
       }
+
+      // Cập nhật thông tin thẻ món ăn hiển thị trực tiếp bên dưới (thay vì bắt buộc bấm mở modal)
+      if (infoCard) {
+        const activeCard = cards[currentIndex];
+        if (activeCard) {
+          const name = activeCard.getAttribute("data-name") || "";
+          const i18nName = activeCard.getAttribute("data-i18n-name") || "";
+          const desc = activeCard.getAttribute("data-desc") || "";
+          const i18nDesc = activeCard.getAttribute("data-i18n-desc") || "";
+          const tag = activeCard.getAttribute("data-tag") || "";
+
+          const currentLang = window.AN_THOI_LANG || (typeof localStorage !== "undefined" && localStorage.getItem("anthoi-lang")) || "VI";
+          const T = (window.AN_THOI_I18N && window.AN_THOI_I18N[currentLang]) ? window.AN_THOI_I18N[currentLang] : null;
+
+          const translatedTitle = (currentLang !== "VI" && T && i18nName && T[i18nName]) ? T[i18nName] : name;
+          const translatedDesc = (currentLang !== "VI" && T && i18nDesc && T[i18nDesc]) ? T[i18nDesc] : desc;
+
+          infoCard.classList.add("is-changing");
+          setTimeout(() => {
+            if (infoTag) infoTag.textContent = tag;
+            if (infoTitle) infoTitle.textContent = translatedTitle;
+            if (infoDesc) infoDesc.textContent = translatedDesc;
+            infoCard.classList.remove("is-changing");
+          }, 150);
+        }
+      }
     };
 
     const goToIndex = (newIndex) => {
@@ -460,32 +514,19 @@
     if (nextBtn) nextBtn.addEventListener("click", next);
     if (prevBtn) prevBtn.addEventListener("click", prev);
 
-    // Click vào thẻ: nếu là thẻ ở giữa -> Mở cửa sổ popup; nếu thẻ bên -> Chuyển vào giữa
+    // Click vào thẻ bên cạnh -> Chuyển vào giữa; Thẻ ở giữa không mở modal
     cards.forEach((card, i) => {
-      const hintBtn = card.querySelector(".bestseller-card__hover-hint");
-      if (hintBtn) {
-        hintBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          goToIndex(i);
-          openModal(i);
-        });
-      }
-
       card.addEventListener("click", () => {
-        if (i === currentIndex) {
-          openModal(i);
-        } else {
+        if (i !== currentIndex) {
           goToIndex(i);
         }
       });
     });
 
-    // Click vào item trên dial strip: nếu đã ở giữa -> Mở modal; nếu chưa -> Chuyển vào giữa
+    // Click vào item trên dial strip: nếu chưa ở giữa -> Chuyển vào giữa
     dialItems.forEach((item, i) => {
       item.addEventListener("click", () => {
-        if (i === currentIndex) {
-          openModal(i);
-        } else {
+        if (i !== currentIndex) {
           goToIndex(i);
         }
       });
@@ -533,6 +574,13 @@
       } else if (e.key === "ArrowRight") {
         next();
       }
+    });
+
+
+
+    // Lắng nghe đổi ngôn ngữ hệ thống
+    window.addEventListener("anthoi:lang-change", () => {
+      updateShowcase();
     });
 
     let resizeTimer;
