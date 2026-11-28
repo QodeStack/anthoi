@@ -323,51 +323,57 @@ window.AN_THOI_CHATBOT_DATA = {
       keywords: [
         // Tiếng Việt
         "best seller", "bestseller", "ban chay", "mon ban chay", "mon ngon nhat", "mon dac trung", "mon hot",
+        "hau nuong pho mai", "hau nuong", "banh xeo", "nem lui", "pho bo", "so diep nuong mo hanh", "so diep", "com chien trai thom", "pho long",
         // English
-        "bestseller", "best seller", "signature", "popular", "top dishes",
+        "bestseller", "best seller", "signature", "popular", "top dishes", "oysters", "scallops", "pho", "fried rice",
         // Chinese
-        "招牌", "热卖", "人气", "畅销", "推荐菜", "必点",
+        "招牌", "热卖", "人气", "畅销", "推荐菜", "必点", "生蚝", "扇贝", "河粉",
         // Korean
-        "베스트셀러", "인기메뉴", "시그니처", "대표메뉴", "추천요리",
+        "베스트셀러", "인기메뉴", "시그니처", "대표메뉴", "추천요리", "굴", "가리비", "쌀국수",
         // Russian
-        "хит продаж", "популярные блюда", "фирменные блюда", "топ блюд", "бестселлер"
+        "хит продаж", "популярные блюда", "фирменные блюда", "топ блюд", "бестселлер", "устрицы", "гребешки", "фо"
       ],
       answer: {
-        vi: "Dạ, các món <strong>Best Seller</strong> được yêu thích nhất tại Ăn Thôi gồm:<br><br>" +
-            "• Bánh xèo<br>" +
-            "• Nem lụi<br>" +
-            "• Phở bò<br>" +
-            "• Hàu nướng phô mai<br>" +
-            "• Cơm chiên trái thơm<br>" +
-            "• Tôm sốt tỏi",
-        en: "Our top <strong>Best Seller</strong> dishes at An Thoi:<br><br>" +
-            "• Vietnamese Crispy Pancake (Banh xeo)<br>" +
-            "• Lemongrass Pork Skewers (Nem lui)<br>" +
-            "• Beef Pho<br>" +
-            "• Grilled Oysters with Cheese<br>" +
-            "• Pineapple Fried Rice<br>" +
-            "• Garlic Butter Prawns",
-        zh: "Ăn Thôi 最受欢迎的 <strong>招牌热卖菜品</strong>：<br><br>" +
-            "• 越南酥脆煎饼 (Bánh xèo)<br>" +
-            "• 香茅烤肉串 (Nem lụi)<br>" +
-            "• 传统牛肉河粉 (Phở bò)<br>" +
-            "• 芝士焗生蚝 (Hàu nướng phô mai)<br>" +
-            "• 菠萝海鲜炒饭 (Cơm chiên trái thơm)<br>" +
-            "• 蒜蓉大虾 (Tôm sốt tỏi)",
-        ko: "Ăn Thôi에서 가장 사랑받는 <strong>베스트셀러 메뉴</strong>입니다:<br><br>" +
-            "• 반쎄오 (베트남식 부침개)<br>" +
-            "• 넴루이 (레몬그라스 돼지고기 꼬치구이)<br>" +
-            "• 소고기 쌀국수 (포보)<br>" +
-            "• 치즈 구이 굴 (Hàu nướng phô mai)<br>" +
-            "• 파인애플 볶음밥<br>" +
-            "• 갈릭버터 새우",
-        ru: "Самые популярные <strong>хиты продаж</strong> в Ăn Thôi:<br><br>" +
-            "• Вьетнамский блинчик Бань сео (Bánh xèo)<br>" +
-            "• Шашлычки Нем луй с лемонграссом (Nem lụi)<br>" +
-            "• Фо бо с говядиной (Phở bò)<br>" +
-            "• Запеченные устрицы с сыром (Hàu nướng phô mai)<br>" +
-            "• Жареный рис с ананасом (Cơm chiên trái thơm)<br>" +
-            "• Креветки в чесночном соусе (Tôm sốt tỏi)"
+        vi: "Dạ, 7 món <strong>Best Seller</strong> được yêu thích nhất tại Ăn Thôi gồm:<br><br>" +
+            "1. Hàu nướng phô mai<br>" +
+            "2. Bánh xèo<br>" +
+            "3. Nem lụi<br>" +
+            "4. Phở bò<br>" +
+            "5. Sò điệp nướng mỡ hành<br>" +
+            "6. Cơm chiên trái thơm<br>" +
+            "7. Phở lòng",
+        en: "Our top 7 <strong>Best Seller</strong> dishes at An Thoi:<br><br>" +
+            "1. Baked Oysters with Melted Cheese (Hàu nướng phô mai)<br>" +
+            "2. Crispy Vietnamese Pancake (Bánh xèo)<br>" +
+            "3. Grilled Lemongrass Pork Skewers (Nem lụi)<br>" +
+            "4. Traditional Beef Pho (Phở bò)<br>" +
+            "5. Grilled Scallops with Scallion Oil (Sò điệp nướng mỡ hành)<br>" +
+            "6. Pineapple Fried Rice (Cơm chiên trái thơm)<br>" +
+            "7. Spicy Beef Offal Pho (Phở lòng)",
+        zh: "Ăn Thôi 7道最受欢迎的 <strong>招牌热卖菜品 (Best Seller)</strong>：<br><br>" +
+            "1. 芝士焗生蚝 (Hàu nướng phô mai)<br>" +
+            "2. 越南酥脆煎饼 (Bánh xèo)<br>" +
+            "3. 香茅烤肉串 (Nem lụi)<br>" +
+            "4. 传统牛肉河粉 (Phở bò)<br>" +
+            "5. 葱油烤扇贝 (Sò điệp nướng mỡ hành)<br>" +
+            "6. 菠萝海鲜炒饭 (Cơm chiên trái thơm)<br>" +
+            "7. 香辣牛杂粉 (Phở lòng)",
+        ko: "Ăn Thôi에서 가장 사랑받는 7가지 <strong>베스트셀러 메뉴 (Best Seller)</strong>입니다:<br><br>" +
+            "1. 치즈 구이 굴 (Hàu nướng phô mai)<br>" +
+            "2. 반쎄오 (Bánh xèo)<br>" +
+            "3. 넴루이 (Nem lụi)<br>" +
+            "4. 소고기 쌀국수 (Phở bò)<br>" +
+            "5. 파기름 가리비 구이 (Sò điệp nướng mỡ hành)<br>" +
+            "6. 파인애플 볶음밥 (Cơm chiên trái thơm)<br>" +
+            "7. 얼큰 소내장 쌀국수 (Phở lòng)",
+        ru: "7 самых популярных <strong>хитов продаж (Best Seller)</strong> в Ăn Thôi:<br><br>" +
+            "1. Запеченные устрицы с сыром (Hàu nướng phô mai)<br>" +
+            "2. Вьетнамский блинчик Бань сео (Bánh xèo)<br>" +
+            "3. Шашлычки Нем луй с лемонграссом (Nem lụi)<br>" +
+            "4. Фо бо с говядиной (Phở bò)<br>" +
+            "5. Запеченные морские гребешки с зеленым луком (Sò điệp nướng mỡ hành)<br>" +
+            "6. Жареный рис с ананасом (Cơm chiên trái thơm)<br>" +
+            "7. Острый фо с потрошками (Phở lòng)"
       },
       quickReplies: [
         "menu-spicy",
@@ -375,6 +381,17 @@ window.AN_THOI_CHATBOT_DATA = {
         "dat-ban"
       ],
       actions: [
+        {
+          label: {
+            vi: "Khám phá BestSeller",
+            en: "Explore BestSeller",
+            zh: "查看招牌热卖",
+            ko: "베스트셀러 둘러보기",
+            ru: "Смотреть хиты продаж"
+          },
+          url: "thuc-don.html#bestseller",
+          target: "_self"
+        },
         {
           label: {
             vi: "Xem toàn bộ thực đơn",
