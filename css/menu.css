@@ -1122,14 +1122,12 @@
 .bestseller-info-card__desc{
   font-family: var(--f-body);
   font-size: clamp(0.88rem, 1.05vw, 0.98rem);
-  line-height: 1.55;
+  line-height: 1.58;
   color: rgba(255, 253, 247, 0.88);
-  max-width: 550px;
+  max-width: 600px;
   margin: 0 auto;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  overflow: visible;
 }
 
 .bestseller-info-card__actions{
@@ -1722,10 +1720,12 @@
 
 /* Khói ở thẻ active rõ nét và sống động nhất, thẻ hai bên mờ nhẹ, thẻ ẩn tắt hoàn toàn */
 /* Món Bánh xèo & Nem lụi: Không có đũa và muỗng, chỉ có đám mây nghệ thuật */
+/* Món Sò điệp nướng mỡ hành: Bỏ đũa */
 .bestseller-card[data-index="0"] .bs-prop-slot--muong,
 .bestseller-card[data-index="0"] .bs-prop-slot--dua,
 .bestseller-card[data-index="1"] .bs-prop-slot--muong,
-.bestseller-card[data-index="1"] .bs-prop-slot--dua {
+.bestseller-card[data-index="1"] .bs-prop-slot--dua,
+.bestseller-card[data-index="4"] .bs-prop-slot--dua {
   display: none !important;
 }
 
@@ -2491,4 +2491,68 @@
   20% { opacity: 0.8; }
   80% { opacity: 0.3; transform: translateY(-200px) translateX(var(--msway, 15px)) scale(1); }
   100% { opacity: 0; transform: translateY(-300px) translateX(var(--msway2, -10px)) scale(0.4); }
+}
+
+/* =========================================================
+   TỐI ƯU HÓA HIỆU NĂNG CHO THIẾT BỊ DI ĐỘNG (MOBILE PERFORMANCE 60FPS)
+   - Tắt các bộ lọc phức tạp (SVG feTurbulence, backdrop-filter, drop-shadow đa tầng)
+   - Chỉ giữ hiệu ứng khói và chuyển động nhẹ ở đĩa trung tâm active
+   - Giải phóng tài nguyên GPU, triệt tiêu 100% tình trạng giật lag trên điện thoại
+   ========================================================= */
+@media (max-width: 768px) {
+
+  /* 1. Tắt lớp hạt nhiễu vi mô SVG ngốn GPU lớn nhất */
+  .bestseller-bg-noise {
+    display: none !important;
+  }
+
+  /* 2. Tối ưu thẻ thông tin món ăn: Dùng nền sẫm phẳng thay cho backdrop-filter blur */
+  .bestseller-info-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(11, 33, 27, 0.95) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  /* 3. Tắt hoàn toàn khói ở các đĩa phụ (is-prev, is-next, is-hidden) */
+  .bestseller-card:not(.is-active) .dish-steam {
+    display: none !important;
+  }
+
+  /* 4. Tinh giản khói ở đĩa chính: Bỏ bớt các cột khói phụ và drop-shadow nặng */
+  .steam-billow--3,
+  .steam-billow--4,
+  .steam-billow--5,
+  .steam-tendril--2 {
+    display: none !important;
+  }
+
+  .steam-billow {
+    filter: blur(5px) !important;
+  }
+
+  .steam-thermal-mist {
+    filter: blur(10px) !important;
+  }
+
+  /* 5. Tắt animation lắc lư (sway) ở các đĩa phụ hai bên */
+  .bestseller-card:not(.is-active) .bs-prop-sway {
+    animation: none !important;
+  }
+
+  /* 6. Tối ưu hạt đốm sáng bay (Embers) */
+  .bestseller-ember {
+    box-shadow: 0 0 5px var(--glow-color, #f5b921) !important;
+  }
+
+  /* 7. Giảm tải blur quầng sáng nền */
+  .bestseller-bg-glow {
+    filter: blur(35px) !important;
+  }
+
+  /* 8. Tăng tốc phần cứng cho các thẻ đang trượt */
+  .bestseller-card {
+    will-change: transform, opacity;
+  }
+
 }

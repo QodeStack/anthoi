@@ -87,7 +87,7 @@
       if (!embersContainer) return;
       embersContainer.innerHTML = "";
       const isMobile = window.innerWidth <= 768;
-      const emberCount = isMobile ? 12 : 28;
+      const emberCount = isMobile ? 8 : 28;
       const fragment = document.createDocumentFragment();
 
       for (let i = 0; i < emberCount; i++) {
@@ -215,10 +215,14 @@
     initDishProps();
 
     // Món cuốn ăn tay (Bánh xèo, Nem lụi) và Hàu nướng phô mai chỉ giữ lại đám mây nghệ thuật (không hiển thị đũa và muỗng)
+    // Món Sò điệp nướng mỡ hành bỏ nhãn dán đũa
     cards.forEach((card) => {
       const name = (card.dataset.name || "").toLowerCase();
       if (name.includes("hàu") || name.includes("bánh xèo") || name.includes("nem lụi")) {
         card.querySelectorAll(".bs-prop-slot--muong, .bs-prop-slot--dua").forEach(el => el.remove());
+      }
+      if (name.includes("sò điệp") || name.includes("sò")) {
+        card.querySelectorAll(".bs-prop-slot--dua").forEach(el => el.remove());
       }
       // Thêm nhãn tên món nhỏ dưới đĩa tròn hai bên (như mẫu: THỊT HEO XIÊN MOOPING, CHẢ LỤA PECO FOOD)
       if (!card.querySelector(".bestseller-card__mini-label")) {
